@@ -8,11 +8,11 @@ const c=document.getElementById('c'),x=c.getContext('2d');
 let W,H;function r(){W=c.width=innerWidth;H=c.height=innerHeight}r();onresize=r;
 const words=["Я тебя люблю","I love you","Je t'aime","Te amo","Ti amo","Ich liebe dich","Мен сени сүйөм","愛してる","我爱你","أحبك","Seni seviyorum","사랑해"];
 let p=[],cam=420,targetCam=420,selected="Я тебя люблю",rot=0;
-for(let i=0;i<800;i++){
+for(let i=0;i<320;i++){
  let t=Math.random()*Math.PI*2,s=Math.sqrt(Math.random());
  let hx=16*Math.pow(Math.sin(t),3)*s*11;
  let hy=(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*s*11;
- let hz=(Math.random()-0.5)*90*(1-s*0.5);
+ let hz=(Math.random()-0.5)*140*(1-s*0.5);
  p.push({x:hx,y:-hy,z:hz,w:words[i%words.length],px:0,py:0,sc:1});
 }
 addEventListener('wheel',e=>{targetCam=Math.max(80,Math.min(600,targetCam+e.deltaY*0.4))});
@@ -35,20 +35,4 @@ function draw(){
  x.fillStyle="#4a0012";x.fillRect(0,0,W,H);
  let cos=Math.cos(rot),sin=Math.sin(rot);
  let sorted=[...p].map(o=>{
-  let rx=o.x*cos-o.z*sin, rz=o.x*sin+o.z*cos;
-  let sc=420/(cam+rz);
-  o.px=W/2+rx*sc; o.py=H/2+o.y*sc-30; o.sc=sc; o.rz=rz;
-  return o;
- }).sort((a,b)=>b.rz-a.rz);
- sorted.forEach(o=>{
-  if(o.sc<=0||o.px<-100||o.px>W+100||o.py<-50||o.py>H+50)return;
-  x.globalAlpha=Math.max(0.15,Math.min(1,o.sc));
-  x.fillStyle=o.w==selected?"#fff":"#ff9eb5";
-  x.font=(13*o.sc)+"px Georgia";x.textAlign="center";
-  x.fillText(o.w,o.px,o.py);
- });
- x.globalAlpha=1;x.fillStyle="white";x.font="28px Georgia";
- x.fillText(selected,W/2,H-60);
- requestAnimationFrame(draw);
-}draw();
-</script></body></html>
+  let rx=o.x*cos-o.z*sin
